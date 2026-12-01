@@ -1,0 +1,70 @@
+name: IndexNow
+
+# Tells Bing (and other IndexNow engines such as Yandex, Seznam, Naver) which
+# pages changed, right after GitHub Pages publishes them. Bing's index feeds
+# ChatGPT search and Copilot, so changed pages get recrawled sooner.
+# Runs on page_build so the new content is live before the engines fetch it.
+# The key file b7a7b7f3879e40150c6d95eeeb6eaaa2.txt at the site root proves we own the host;
+# the key is public by design.
+
+on:
+  page_build:
+  workflow_dispatch:
+    inputs:
+      all:
+        description: "Submit every URL in sitemap.xml"
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+env:
+  HOST: fretshed.dcbl.app
+  KEY: b7a7b7f3879e40150c6d95eeeb6eaaa2
+
+jobs:
+  submit:
+    runs-on: ubuntu-latest
+    if: github.event_name == 'workflow_dispatch' || github.event.build.status == 'built'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+          ref: ${{ github.event.build.commit || github.sha }}
+
+      - name: Work out which URLs changed
+        id: urls
+        env:
+          SUBMIT_ALL: ${{ github.event_name == 'workflow_dispatch' && inputs.all }}
+        run: |
+          if [ "$SUBMIT_ALL" = "true" ] || ! git rev-parse -q --verify HEAD^ >/dev/null; then
+            files=$(git ls-files '*.html')
+          else
+            files=$(git diff --name-only --diff-filter=AM HEAD^ HEAD -- '*.html')
+          fi
+          urls=""
+          for f in $files; do
+            # Only pages listed in the sitemap; this skips the Search Console
+            # verification file and anything not meant to be indexed.
+            if [ "$f" = "index.html" ]; then u="https://$HOST/"; else u="https://$HOST/$f"; fi
+            grep -q "<loc>$u</loc>" sitemap.xml && urls="$urls $u"
+          done
+          echo "urls=$urls" >> "$GITHUB_OUTPUT"
+          echo "URLs to submit:${urls:- none}"
+
+      - name: Submit to IndexNow
+        if: steps.urls.outputs.urls != ''
+        env:
+          URLS: ${{ steps.urls.outputs.urls }}
+        run: |
+          list=$(printf '%s\n' $URLS | jq -R . | jq -s .)
+          body=$(jq -n --arg host "$HOST" --arg key "$KEY" --argjson urls "$list"             '{host: $host, key: $key, keyLocation: "https://\($host)/\($key).txt", urlList: $urls}')
+          echo "$body"
+          code=$(curl -sS -o response.txt -w '%{http_code}' -X POST https://api.indexnow.org/indexnow             -H 'Content-Type: application/json; charset=utf-8' -d "$body")
+          cat response.txt; echo
+          echo "IndexNow answered HTTP $code"
+          # 200 = accepted, 202 = accepted while the key is being checked.
+          # Anything else (403 key not found, 422 URL/host mismatch, 429 too
+          # many requests) fails the run so it shows up in the Actions tab.
+          [ "$code" = "200" ] || [ "$code" = "202" ]
