@@ -37,14 +37,14 @@
       {
         "@type": "Offer",
         "name": "FretShed Pro Monthly",
-        "price": "14.99",
+        "price": "6.99",
         "priceCurrency": "USD",
         "description": "80 fresh solos every 30 days, all five genres, A-B looping, speed control with pitch preservation, Ear Tuner, Metronome, Recorder"
       },
       {
         "@type": "Offer",
         "name": "FretShed Pro Yearly",
-        "price": "149.99",
+        "price": "49.99",
         "priceCurrency": "USD",
         "description": "80 fresh solos every 30 days, all five genres, A-B looping, speed control with pitch preservation, Ear Tuner, Metronome, Recorder, billed annually"
       }
@@ -94,6 +94,13 @@
     </div>
   </nav>
 
+  <!-- Free-month offer banner: app.js shows it only between data-start and data-end -->
+  <aside class="offer-banner" data-start="2026-12-01T00:00:00Z" data-end="2027-02-01T10:00:00Z" hidden>
+    <div class="container">
+      <a href="https://apps.apple.com/us/app/fretshed/id6759403787" rel="noopener noreferrer" target="_blank">Your first month of FretShed Pro is free. Offer ends 31 January. <span class="offer-banner-cta">Get FretShed</span></a>
+    </div>
+  </aside>
+
   <main>
 
     <!-- Hero -->
@@ -106,7 +113,7 @@
         <a href="https://apps.apple.com/us/app/fretshed/id6759403787" class="hero-app-store-badge" aria-label="Download FretShed on the App Store" rel="noopener noreferrer" target="_blank">
           <img src="assets/Download_on_App_Store/White_lockup/SVG/Download_on_the_App_Store_Badge_US-UK_RGB_wht_092917.svg" alt="" width="180" height="60">
         </a>
-        <p class="hero-pricing-note">3 free solos · $14.99/month · 80 solos every 30 days</p>
+        <p class="hero-pricing-note">3 free solos · $6.99/month · 80 solos every 30 days</p>
       </div>
     </section>
 
@@ -245,19 +252,20 @@
     <section class="pricing" aria-labelledby="pricing-heading">
       <div class="container">
         <h2 id="pricing-heading" class="section-heading">Pricing</h2>
+        <p class="pricing-offer-note" data-start="2026-12-01T00:00:00Z" data-end="2027-02-01T10:00:00Z" hidden>Your first month is free on either plan, until 31 January. Cancel before the month ends and you pay nothing.</p>
         <div class="pricing-tiers">
           <div class="pricing-card fade-in">
             <p class="pricing-name">Monthly</p>
-            <p class="pricing-amount">$14.99</p>
+            <p class="pricing-amount">$6.99</p>
             <p class="pricing-period">per month</p>
             <p class="pricing-billing">Billed monthly</p>
           </div>
           <div class="pricing-card pricing-card--highlighted fade-in">
-            <span class="pricing-save-badge">Save 17%</span>
+            <span class="pricing-save-badge">Save 40%</span>
             <p class="pricing-name">Yearly</p>
-            <p class="pricing-amount">$12.50</p>
+            <p class="pricing-amount">$4.17</p>
             <p class="pricing-period">per month</p>
-            <p class="pricing-billing">Billed $149.99 / year</p>
+            <p class="pricing-billing">Billed $49.99 / year</p>
           </div>
         </div>
         <ul class="pricing-checklist pricing-checklist--shared">

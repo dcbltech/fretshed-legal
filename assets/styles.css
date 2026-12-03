@@ -805,3 +805,33 @@ button:focus-visible {
     gap: 32px;
   }
 }
+
+/* Time-limited offer banner and pricing note (shown by app.js between data-start and data-end) */
+.offer-banner {
+  background: var(--gradient-primary);
+  text-align: center;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  padding: 10px 0;
+}
+
+.offer-banner[hidden],
+.pricing-offer-note[hidden] {
+  display: none;
+}
+
+.offer-banner a {
+  color: var(--color-text-primary);
+}
+
+.offer-banner-cta {
+  text-decoration: underline;
+  white-space: nowrap;
+}
+
+.pricing-offer-note {
+  text-align: center;
+  font-weight: 600;
+  margin: 0 auto 24px;
+  max-width: 40rem;
+}
