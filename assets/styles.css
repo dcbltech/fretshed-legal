@@ -287,11 +287,27 @@ button:focus-visible {
 }
 
 .feature-card .card-icon {
+  display: block;
   width: 28px;
   height: 28px;
   margin-bottom: 12px;
+  background-position: center;
+  background-size: contain;
+  background-repeat: no-repeat;
   filter: invert(35%) sepia(85%) saturate(600%) hue-rotate(320deg) brightness(105%);
 }
+
+/* Decorative icons are CSS backgrounds, not <img alt="">: Bing Site Scan reports empty alt as missing. */
+.card-icon--guitars { background-image: url("symbols/web/guitars.svg"); }
+.card-icon--repeat { background-image: url("symbols/web/repeat.svg"); }
+.card-icon--gauge { background-image: url("symbols/web/gauge.svg"); }
+.card-icon--tuningfork { background-image: url("symbols/web/tuningfork.svg"); }
+.card-icon--metronome { background-image: url("symbols/web/metronome.svg"); }
+.card-icon--mic { background-image: url("symbols/web/mic.svg"); }
+.card-icon--eye-slash { background-image: url("symbols/web/eye.slash.svg"); }
+.card-icon--square-and-arrow-down { background-image: url("symbols/web/square.and.arrow.down.svg"); }
+.card-icon--cloud { background-image: url("symbols/web/cloud.svg"); }
+.card-icon--infinity { background-image: url("symbols/web/infinity.svg"); }
 
 .feature-card h3 {
   font-size: 1rem;
