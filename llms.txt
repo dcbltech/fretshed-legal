@@ -39,3 +39,4 @@ FretShed is made by Decibel Technologies Limited, a company registered in Englan
 - [Support](https://fretshed.dcbl.app/support.html): help and contact
 - [Privacy Policy](https://fretshed.dcbl.app/privacy.html)
 - [Terms of Use](https://fretshed.dcbl.app/terms.html)
+- [FretShed on X](https://x.com/FretShed): news, releases and App Store events
